@@ -27,7 +27,7 @@ The page starts one request for each native input as soon as the browser reads i
 
 Hold the circle at the first Mandelbrot landmark. Slide up to accelerate, sideways to steer and down to travel outward. Release to stop. Reverse time to retrace the route. The marked eye selects the shared S7 point within 24 CSS pixels of the centre. A hold elsewhere keeps that exact location in the complex plane, including points that escape into open colour.
 
-The two S7 views at 10^35.5 and 10^120 share the same Q32.736 centre. The zoom range follows device pixel spacing with 32 guard bits. A screen-wide series carries the offset into the visible range before the shader evaluates the rest of the orbit. The settled pass uses a tighter truncation bound and two floats per component. The bound applies to the series remainder, not to all floating-point error.
+The two S7 views at 10^35.5 and 10^120 share the same Q32.736 centre. The zoom range follows device pixel spacing with 32 guard bits. A screen-wide series carries the offset into the visible range before the shader evaluates the rest of the orbit. The settled pass uses a tighter truncation bound and two floats per component. The bound covers the series remainder. The optical test below measures the combined effect of the series and the shader arithmetic at sampled pixels.
 
 Drag to pan. Scroll or pinch to zoom around the pointer, and double-click to zoom in 4×. Shift-drag bends the Julia parameter.
 
@@ -46,7 +46,7 @@ The wasm build needs LLVM `clang` and `wasm-ld`; `native/Makefile` names their p
 
 `npm run verify` also checks the deep landmarks against an independent BigInt fixed-point iteration of 30 pixels each.
 
-For the optical test, install `playwright-core` and its WebKit browser and start the preview. Run `node tests/flight.mjs` for both flight and settled iteration counts against 882-bit arithmetic at 17 magnifications. Run `BEAUTY=1 node tests/flight.mjs` to compare complete frame digests after rewind and replay. Set `CHROMIUM` to a Chromium executable to repeat in a second browser. These are sampled comparisons, not a proof for every pixel.
+For the optical test, install `playwright-core` and its WebKit browser and start the preview. Run `node tests/flight.mjs` to compare iteration counts in flight and at rest with an independent 882-bit calculation. At each of 17 magnifications, the test samples a 6 × 5 grid of pixels. Run `BEAUTY=1 node tests/flight.mjs` to compare complete frame digests after rewind and replay. Set `CHROMIUM` to a Chromium executable to repeat in a second browser.
 
 `public/_headers` and the preview server send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. The shared plate needs both.
 

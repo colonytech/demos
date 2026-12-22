@@ -35,7 +35,7 @@ the display, computer view and picking read the live publication. only one child
 
 ## reference
 
-the earlier apic projection and its reference coefficients remain available with `bash native/build.sh reference`. this builds native/reference.wasm for comparison only. it is excluded from the edition. the reversible law has a different numerical trajectory. the 24 apic checks apply to the reference alone. the live solver's tests cover the actual state, independent changes to momentum and heat, mass, obstacles, input paths, alternate turns and terminal momentum cases.
+the reversible solver and the earlier apic projection follow different numerical trajectories. run `bash native/build.sh reference` to build `native/reference.wasm` for the 24 apic checks. the published edition runs the reversible solver. the live solver's tests cover the actual state, independent changes to momentum and heat, mass, obstacles, input paths, alternate turns and terminal momentum cases.
 
 
 ## release
