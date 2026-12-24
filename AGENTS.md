@@ -1,6 +1,6 @@
 # demos — canonical repository invariants
 
-- `colonytech/demos` is the single canonical repository holding all four interactive reversible instruments served on `aquariuslab.org` subdomains:
+- `colonytech/demos` contains the four instruments below. the live website builds them from the `aquariuslab/demos` revision pinned in `aquariuslab/website` at `apex/worlds.json`. smoke has a separate build in `aquariuslab/demos`.
   - `water/` (`water.aquariuslab.org`)
   - `beach/` (`beach.aquariuslab.org`)
   - `brot/` (`brot.aquariuslab.org`)
